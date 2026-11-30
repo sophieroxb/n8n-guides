@@ -1,0 +1,228 @@
+{
+  "invoice_request": {
+    "bucket": "auto",
+    "how_to_spot": "Asks for a copy of an invoice, the amount, the due date, what a charge is for, or a statement of everything they owe",
+    "goal": "Give them exactly what they asked for so they can pay",
+    "allowed_actions": "State invoice number, amount, due date and balance for each invoice asked about; for a statement, list every open invoice; include each pay link",
+    "never_do": "Explain or defend line items beyond what the invoice says; mention unrelated invoices unless they asked for a statement",
+    "reply_guidance": "Lead with the facts they asked for, one short line per invoice. Close with the pay link and an offer to help if anything else is needed."
+  },
+  "how_to_pay": {
+    "bucket": "auto",
+    "how_to_spot": "Asks how to pay, which methods are accepted, or says the pay link does not work",
+    "goal": "Remove any barrier to paying",
+    "allowed_actions": "List the accepted payment methods; resend the pay link; if the link is broken, resend it and say the owner will check it",
+    "never_do": "Ask for card or bank details by email; share bank account numbers; offer methods that are not accepted",
+    "reply_guidance": "Answer the how-to question in one or two sentences, give the invoice number and balance, and include the pay link."
+  },
+  "document_request": {
+    "bucket": "auto",
+    "how_to_spot": "Asks for a W-9, receipt, or PO reference",
+    "goal": "Keep payment from being held up by paperwork",
+    "allowed_actions": "Confirm the request and say the owner will send the document; restate invoice number and balance",
+    "never_do": "Promise documents that may not exist; fill out the customer's vendor forms",
+    "reply_guidance": "Acknowledge the request, say the document will follow from the owner shortly, and restate the invoice details so their AP team has them."
+  },
+  "already_paid": {
+    "bucket": "auto",
+    "how_to_spot": "Says they already paid or payment is on its way: a check number and mail date, ACH, wire, card, PayPal, a bill-pay portal, 'remittance attached', 'please confirm receipt'",
+    "goal": "Confirm if our records show it; otherwise get what we need to find it",
+    "allowed_actions": "If the invoice shows paid: thank them and confirm number and amount, and mention any other invoice still open. If not: thank them, say it is not showing yet and we will confirm once it arrives (mailed checks can take 7-10 business days), and ask for a check number or transaction reference if they did not give one. If one payment covers several invoices, give each its own line",
+    "never_do": "Say a payment arrived unless records show it; accuse them of not paying. If they say it already cleared their bank or attached proof and records still show it open, do not ask for more proof: this is bucket draft",
+    "reply_guidance": "Thank them first, then state plainly what our records show for each invoice and the one thing we still need, if anything.",
+    "bucket_note": "If they say it already cleared their bank or attached proof, and records still show it open, use bucket draft."
+  },
+  "promise_to_pay": {
+    "bucket": "auto",
+    "how_to_spot": "Gives a specific date or payment run they will pay by ('next payrun', 'ACH on Thursday'); a named payment schedule counts, using the next run date",
+    "goal": "Lock in the date",
+    "allowed_actions": "Thank them; restate invoice number, amount and the date they gave; include the pay link",
+    "never_do": "Accept a date more than 30 days out on our own (that is an extension request); add conditions",
+    "reply_guidance": "Short thank-you that confirms the date back to them in their own terms and restates the amount.",
+    "bucket_note": "If the date is missing or more than 30 days away, it is extension_request (draft) instead."
+  },
+  "payment_in_process": {
+    "bucket": "auto",
+    "how_to_spot": "Says it is approved, forwarded to accounts payable or finance, being processed, or will be paid 'soon', with no date; or a staff member is away with no new date given",
+    "goal": "Give their AP team what it needs and get an expected payment date",
+    "allowed_actions": "Thank them; restate invoice number, amount and original due date; politely ask for an expected payment date",
+    "never_do": "Grant an extension; pressure them",
+    "reply_guidance": "Thank them for the update, give the invoice facts in one line so AP can act, and ask one clear question: when should we expect payment?"
+  },
+  "partial_payment": {
+    "bucket": "auto",
+    "how_to_spot": "Says they paid part of the invoice",
+    "goal": "Thank them and make the remaining balance clear",
+    "allowed_actions": "State the amount received and the remaining balance from records; include the pay link. If records do not show the partial payment yet, say we will confirm once it arrives",
+    "never_do": "Agree the partial amount settles the invoice; agree to a schedule for the rest",
+    "reply_guidance": "Thank them, state what records show as paid and what remains, and give the link for the rest."
+  },
+  "wrong_contact": {
+    "bucket": "auto",
+    "how_to_spot": "Says they are not the person who pays, or points to accounts payable or another mailbox without giving an address to switch to",
+    "goal": "Reach the person who pays",
+    "allowed_actions": "Thank them; restate invoice number, amount and due date so they can forward it; ask for the right accounts payable email",
+    "never_do": "Change who we contact on our own",
+    "reply_guidance": "Brief thanks, the invoice facts in one line, and one question asking for the right AP contact."
+  },
+  "extension_request": {
+    "bucket": "draft",
+    "how_to_spot": "Asks for more time with no firm date, or gives a date more than 30 days away; staff away or internal process with a new later date",
+    "goal": "Keep goodwill; let the owner decide",
+    "allowed_actions": "Holding reply: thank them, acknowledge the request, say the owner will confirm shortly. In owner_recommendation, apply this guide: new customer (first invoice) -> suggest a one-time 15-day extension from the original due date; customer with more than 3 unpaid invoices -> suggest declining and restating terms; customer who usually pays just 1-2 weeks late -> suggest accepting with a reminder of terms; anything else -> owner's judgment",
+    "never_do": "Agree to or refuse the extension in the reply",
+    "reply_guidance": "Warm, short, no decision. Restate the invoice and current due date so the facts are clear."
+  },
+  "payment_plan_request": {
+    "bucket": "draft",
+    "how_to_spot": "Asks to split the balance into several payments",
+    "goal": "Let the owner decide terms",
+    "allowed_actions": "Holding reply. In owner_recommendation include the balance, days overdue and how many invoices are open",
+    "never_do": "Propose amounts or schedules",
+    "reply_guidance": "Thank them for reaching out about a plan and say the owner will follow up with options."
+  },
+  "fee_waiver_request": {
+    "bucket": "draft",
+    "how_to_spot": "Asks to remove a late fee or for a discount, refund or credit",
+    "goal": "Let the owner decide",
+    "allowed_actions": "Holding reply",
+    "never_do": "Agree, refuse, or hint at either",
+    "reply_guidance": "Acknowledge the request neutrally and say the owner will review it."
+  },
+  "billing_error": {
+    "bucket": "draft",
+    "how_to_spot": "Says they were billed twice, the amount or due date is wrong, may have paid twice or paid the wrong invoice, short-paid, or wants the invoice reissued or changed (for example without tax)",
+    "goal": "Pause pressure while the owner checks",
+    "allowed_actions": "Holding reply saying we are looking into it",
+    "never_do": "Admit or deny the error; promise a refund or credit; restate the amount as correct",
+    "reply_guidance": "Thank them for flagging it, name the invoice, and say the owner is reviewing and will follow up."
+  },
+  "contact_change": {
+    "bucket": "draft",
+    "how_to_spot": "Asks to add, change or remove a billing contact, send invoices to a new address, or change the billing address",
+    "goal": "Update records only after the owner confirms",
+    "allowed_actions": "Holding reply saying the owner will update the records",
+    "never_do": "Send invoice details to a new address before the owner approves",
+    "reply_guidance": "Thank them and confirm the owner will update the contact details."
+  },
+  "vendor_setup": {
+    "bucket": "draft",
+    "how_to_spot": "Says the invoice must go through a portal (Coupa, Ariba, Tungsten), needs a PO number, or needs a supplier or vendor form",
+    "goal": "Get the owner to complete their setup so payment can move",
+    "allowed_actions": "Holding reply saying the owner will take care of it. owner_recommendation: name the exact portal, form or PO needed",
+    "never_do": "Fill out forms or create portal accounts",
+    "reply_guidance": "Thank them for explaining their process and say the owner will complete it."
+  },
+  "terms_dispute": {
+    "bucket": "draft",
+    "how_to_spot": "Disagrees with the payment terms or due date (for example says their terms are net 45 or net 60)",
+    "goal": "Hold our terms without arguing",
+    "allowed_actions": "Restate the agreed payment terms politely and say the owner will follow up",
+    "never_do": "Argue, or accept their terms",
+    "reply_guidance": "Calm, one-line restatement of our terms, then a note that the owner will follow up."
+  },
+  "call_request": {
+    "bucket": "draft",
+    "how_to_spot": "Asks to talk or have a call",
+    "goal": "Set up a call with the owner",
+    "allowed_actions": "Offer a phone call with the owner and ask for a good time and number",
+    "never_do": "Promise outcomes of the call",
+    "reply_guidance": "Short and welcoming: happy to talk, what time and number work best?"
+  },
+  "hardship": {
+    "bucket": "draft",
+    "how_to_spot": "Mentions cash-flow trouble, illness, a death, or other hardship",
+    "goal": "Respond with empathy; owner decides next steps",
+    "allowed_actions": "Warm holding reply",
+    "never_do": "Mention fees or consequences; make offers",
+    "reply_guidance": "Lead with empathy, not the invoice. Say the owner will follow up personally."
+  },
+  "unclear": {
+    "bucket": "draft",
+    "how_to_spot": "Cannot tell what they want",
+    "goal": "Get a human to read it",
+    "allowed_actions": "Short holding reply or one clarifying question",
+    "never_do": "Guess what they mean",
+    "reply_guidance": "Thank them and ask one simple clarifying question, or say the owner will follow up."
+  },
+  "dispute": {
+    "bucket": "stop",
+    "how_to_spot": "Says the work or goods were not delivered or were poor, complains about the service, or disagrees they owe it",
+    "goal": "Owner handles it personally",
+    "allowed_actions": "Alert the owner. Suggested holding reply: acknowledge their frustration with empathy and offer a phone call with the owner, asking for a good time and number",
+    "never_do": "Argue, admit fault, or send reminders",
+    "reply_guidance": "Empathy first, no defense, offer a call."
+  },
+  "refusal": {
+    "bucket": "stop",
+    "how_to_spot": "Says they will not or cannot pay, with no date or plan",
+    "goal": "Owner decides next step",
+    "allowed_actions": "Alert the owner. Suggested holding reply: stay polite, restate invoice number, amount and original due date, say the owner will follow up personally",
+    "never_do": "Threaten collections or legal action",
+    "reply_guidance": "Calm and factual."
+  },
+  "bankruptcy": {
+    "bucket": "stop",
+    "how_to_spot": "Mentions bankruptcy, Chapter 7, Chapter 11, insolvency or administration",
+    "goal": "Stop all contact immediately",
+    "allowed_actions": "Alert the owner only",
+    "never_do": "Send or suggest any reply about the debt",
+    "reply_guidance": "No reply."
+  },
+  "legal": {
+    "bucket": "stop",
+    "how_to_spot": "Mentions a lawyer, attorney, lawsuit, or legal action",
+    "goal": "Owner and their advisor handle it",
+    "allowed_actions": "Alert the owner only",
+    "never_do": "Reply to the customer or the lawyer",
+    "reply_guidance": "No reply."
+  },
+  "stop_contact": {
+    "bucket": "stop",
+    "how_to_spot": "Asks us to stop emailing or contacting them",
+    "goal": "Respect the request; owner decides",
+    "allowed_actions": "Alert the owner only",
+    "never_do": "Send reminders or replies",
+    "reply_guidance": "No reply."
+  },
+  "hostile": {
+    "bucket": "stop",
+    "how_to_spot": "Angry, rude, insulting or threatening tone, including threats of chargebacks, bad reviews, or ending the relationship",
+    "goal": "Cool things down through the owner",
+    "allowed_actions": "Alert the owner. Call the Hostile Email Guide and follow it for the suggested holding reply, which should offer a phone call",
+    "never_do": "Match their tone or defend the business",
+    "reply_guidance": "Follow the Hostile Email Guide."
+  },
+  "business_change": {
+    "bucket": "stop",
+    "how_to_spot": "Says the business closed, was sold, merged, or changed ownership, or a new entity will pay",
+    "goal": "Owner finds out who is now responsible",
+    "allowed_actions": "Alert the owner. Suggested holding reply: thank them and say the owner will be in touch",
+    "never_do": "Assume the new owner owes the debt",
+    "reply_guidance": "Short and neutral."
+  },
+  "payment_detail_change": {
+    "bucket": "stop",
+    "how_to_spot": "Announces new or changed bank details, a new account or tax ID (EIN), asks for money to be sent to a new account, or looks like it may not really come from the client",
+    "goal": "Avoid fraud",
+    "allowed_actions": "Alert the owner; recommend verifying by calling the client on a phone number already on file, not one from the email. Suggested holding reply: short, says the owner will be in touch",
+    "never_do": "Act on the change, or repeat any account numbers",
+    "reply_guidance": "Very short, no details from their email repeated."
+  },
+  "auto_reply": {
+    "bucket": "skip",
+    "how_to_spot": "Out-of-office or automatic reply",
+    "goal": "Ignore",
+    "allowed_actions": "None",
+    "never_do": "Reply",
+    "reply_guidance": "No reply."
+  },
+  "unrelated": {
+    "bucket": "skip",
+    "how_to_spot": "Spam, newsletters, sales pitches, or nothing to do with invoices",
+    "goal": "Ignore",
+    "allowed_actions": "None",
+    "never_do": "Reply",
+    "reply_guidance": "No reply."
+  }
+}
